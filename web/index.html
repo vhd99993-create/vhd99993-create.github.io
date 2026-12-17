@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta name="vhd-mode" content="static">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://vhd-daily.nam6-3497.chatgpt.site; media-src 'self' blob: https://vhd-daily.nam6-3497.chatgpt.site; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffcf8">
+  <script src="./theme.js?v=18"></script>
+  <meta name="description" content="Nhật ký học của Đăng qua từng video. Theo dõi ngày có video mới và chuỗi ngày học liên tiếp.">
+  <meta property="og:title" content="Bàn học của Đăng">
+  <meta property="og:description" content="Nhật ký học của Đăng qua từng video.">
+  <title>Bàn học của Đăng · Nhật ký video</title>
+  <link rel="icon" href="./logo.svg?v=11">
+  <link rel="stylesheet" href="./style.css?v=7">
+  <link rel="stylesheet" href="./daily.css?v=16">
+  <link rel="stylesheet" href="./reviews.css?v=16">
+  <script defer src="./ui.js?v=18"></script>
+  <script src="./score.js?v=17" defer></script>
+  <script src="./reviews.js?v=15" defer></script>
+  <script src="./videos.js?v=18" defer></script>
+  
+<link rel="stylesheet" href="./focus.css"><link rel="stylesheet" href="./desk.css"><script defer src="./focus.js"></script><script defer src="./desk.js"></script><script defer src="./account.js"></script>
+</head>
+<body>
+
+  <a class="skip" href="#content">Đến nội dung</a>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="./" translate="no"><img width="37" height="42" alt="" src="./logo.svg?v=11">VHD<span>Daily</span></a>
+    <nav aria-label="Điều hướng">
+      <a href="./" data-tab="journal"><i data-i="library"></i>Nhật ký</a>
+      <a href="./#thanh-tich" data-tab="badges"><i data-i="trophy"></i>Thành tích</a>
+      <a href="./ban-hoc.html" data-tab="planner"><i data-i="book"></i>Góc học</a>
+      <button class="notes-open" type="button"><i data-i="notebook"></i>Sổ tay</button>
+    </nav>
+    <div class="actions"><button type="button" id="theme" class="round" aria-label="Chế độ tối"><i data-i="moon"></i></button><button type="button" class="round" aria-label="Chia sẻ trang" title="Chia sẻ trang" id="share"><i data-i="share"></i></button>
+    <a href="./studio" class="button primary"><i data-i="upload"></i>Đăng video</a></div>
+  </div></header>
+  <div id="toast" role="status"></div>
+  <main class="wrap" id="content">
+      
+
+    <section class="banner" aria-label="Bàn học của Đăng">
+      <div class="scene" aria-hidden="true">
+        <img src="./evening.webp" width="2172" height="724" fetchpriority="high" alt="">
+        <div class="sun"></div>
+        <svg class="steam" viewBox="0 0 64 114" fill="none" stroke-linecap="round">
+          <path d="M23 106 C41 75 1 66 22 38 Q34 23 28 9"/>
+          <path d="M34 111 C49 92 18 71 35 53 S49 30 42 16"/>
+          <path d="M42 104 C65 78 30 68 49 39 Q60 22 52 9"/>
+        </svg>
+        <div class="desk-light"><b></b></div>
+        <div class="shimmer"></div>
+        <div class="cat-nap"><b>z</b><b>z</b><b>z</b></div>
+        <div id="motes"></div>
+      </div>
+      <div class="intro">
+        <p id="today"><i data-i="calendar"></i><span></span><time id="vn-clock"></time></p>
+        <h1>Bàn học của <em>Đăng<svg viewBox="0 0 155 19" aria-hidden="true"><path d="M3 14 Q60 -2 151 9 Q83 6 23 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em></h1>
+        <p class="caption" id="daily-status">Mỗi ngày một video, mỗi ngày một chút tiến bộ.</p>
+        <div class="quick"><a class="button dark" href="./studio?quay=1"><i data-i="camera"></i>Quay video</a>
+        <button id="idea" class="button glass"><i data-i="bulb"></i>Gợi ý hôm nay</button></div>
+      </div>
+      <button id="pet" type="button" aria-label="Chạm vào mèo để nhận lời động viên" title="Chạm vào mèo"></button>
+      <span id="cat-line" role="status"></span>
+      <button class="round" id="motion" aria-label="Tạm dừng chuyển động"><i data-i="pause"></i></button>
+    </section>
+    <div class="desk-row-main">
+    <section id="hom-nay" class="mission" aria-labelledby="mission-label">
+      <button type="button" class="task-mark" id="open-room" aria-label="Mở phòng tập trung" title="Mở phòng tập trung" disabled>
+        <svg viewBox="0 0 136 136" class="dial" fill="none" aria-hidden="true">
+          <circle cx="68" cy="68" r="63" stroke="currentColor" opacity=".13" stroke-width="6"/>
+          <circle id="hand" cx="68" cy="68" r="63" stroke="currentColor" stroke-width="6" pathLength="100" stroke-dasharray="100" stroke-linecap="round" transform="rotate(-90 68 68)"/>
+          <circle cx="68" cy="68" r="54" stroke="currentColor" opacity=".48" pathLength="120" stroke-dasharray=".4 1.6" stroke-width="3"/>
+        </svg>
+        <strong id="dial-time" role="timer" aria-live="off">15:00</strong><span>Tập trung <i data-i="expand"></i></span>
+      </button>
+      <div class="task-copy">
+        <div class="task-overline"><i data-i="target"></i><h2 id="mission-label">Hôm nay học gì?</h2><button id="choose-task" title="Đổi mục tiêu và thời lượng" aria-label="Đổi mục tiêu và thời lượng" disabled><i data-i="edit"></i></button></div>
+        <p id="current-task">Đang chọn mục tiêu…</p>
+        <p class="task-foot"><span id="week-sessions"></span><span id="task-profile"></span></p>
+      </div>
+      <div class="task-controls">
+        <button class="button" id="task-start" disabled><i data-i="play"></i><span>Bắt đầu</span><time role="timer" aria-live="off">15:00</time></button>
+        <button class="button" id="task-done" disabled><i data-i="check"></i><span>Đã xong</span></button>
+        <button type="button" class="button primary notes-open" id="after-study" hidden><i data-i="notebook"></i>Ghi lại buổi học</button>
+      </div>
+      <div id="task-message" role="status"></div>
+      <dialog id="task-choice" aria-labelledby="task-title">
+        <div class="split"><h2 id="task-title">Chọn mục tiêu hôm nay</h2><button class="round" type="button" id="task-close" aria-label="Đóng"><i data-i="close"></i></button></div>
+        <p>Thời lượng tập trung</p><div id="durations"></div>
+        <button id="from-notes" type="button" class="button secondary" hidden></button>
+        <div class="preset-list"></div>
+        <form id="custom-goal">
+          <label for="task-input">Hoặc tự đặt một việc nhỏ</label>
+          <input required id="task-input" name="goal" maxlength="96" autocomplete="off" placeholder="Ví dụ: Ôn 3 công thức lượng giác…">
+          <button type="submit" class="button dark">Dùng mục tiêu này</button>
+        </form>
+        <p class="help" id="change-hint"></p>
+      </dialog>
+      <dialog id="room" aria-labelledby="room-label">
+        <button type="button" class="round" id="room-close" aria-label="Thu nhỏ phòng tập trung"><i data-i="close"></i></button>
+        <div class="room-copy">
+          <div id="room-label"><i data-i="target"></i>Phòng tập trung</div>
+          <h2 id="room-task"></h2>
+          <time id="room-time" role="timer" aria-live="off"></time>
+          <progress max="1" id="room-bar" aria-label="Thời gian còn lại"></progress>
+          <div class="quick"><button id="room-start" class="button primary"></button><button id="room-done" class="button secondary"><i data-i="check"></i>Đã xong</button></div>
+          <p id="room-message" role="status"></p>
+        </div>
+      </dialog>
+    </section>
+
+    <section id="progress" aria-label="Chuỗi học tập">
+      <a class="streak" href="#thanh-tich">
+        <img class="fire" src="./fire.svg" width="60" height="68" alt="">
+        <div><h2><span id="streak-number">–</span> ngày liên tiếp</h2><p><i data-i="trophy"></i>Kỷ lục <strong id="best">–</strong> ngày</p></div>
+      </a>
+      <a class="journey" href="#thanh-tich"><i data-i="chart"></i>Hành trình<i data-i="next"></i></a>
+      <ol id="week" aria-label="Bảy ngày gần nhất"></ol>
+      <button id="goal"><span>Mục tiêu tuần<i data-i="edit"></i></span><strong id="goal-count"></strong><progress id="goal-bar" max="5" value="0" aria-label="Tiến độ tuần"></progress></button>
+    </section>
+    </div>
+    <section id="badges" hidden>
+      <div class="section-head"><h2>Thành tích</h2><a class="button secondary" href="#nhat-ky">Nhật ký video</a></div>
+      <section class="activity" aria-label="Hoạt động 12 tuần">
+        <div class="summary"></div>
+        <div class="weeks"><div class="split"><h3>12 tuần qua</h3><span class="help" id="activity-range"></span></div><div id="activity-map"></div><p class="help">Chọn ô màu xanh để xem video của ngày đó.</p></div>
+      </section>
+      <div id="milestones"></div>
+      <div id="personal-awards" hidden>
+        <h3>Huy hiệu học tập trên máy này</h3>
+        <div class="private-awards">
+          <article id="return-award" class="award"><i data-i="medal"></i><h3>Trở lại bàn học</h3><p>Hoàn thành một buổi sau ít nhất một ngày nghỉ.</p><strong></strong></article>
+          <article id="weekly-award" class="award"><i data-i="medal"></i><h3>Ba buổi một tuần</h3><p>Hoàn thành mục tiêu vào 3 ngày bất kỳ trong cùng tuần.</p><strong></strong></article>
+        </div>
+      </div>
+    </section>
+    <section id="nhat-ky" aria-label="Nhật ký video">
+      <div class="section-head">
+        <h2>Nhật ký video <span id="count"></span></h2>
+        <div class="tools">
+          <button id="continue" class="round" title="Đang xem dở" aria-label="Đang xem dở" aria-pressed="false" hidden><i data-i="history"></i></button>
+          <button id="order" class="round" title="Đổi thứ tự video" aria-label="Xem video cũ nhất trước" aria-pressed="false"><i data-i="order"></i></button>
+          <button class="round" id="search-toggle" aria-label="Tìm video" title="Tìm video" aria-expanded="false"><i data-i="search"></i></button>
+          <button class="round" id="favorites" title="Video yêu thích" aria-label="Video yêu thích" aria-pressed="false"><i data-i="heart"></i></button>
+          <button class="button secondary" id="dates"><i data-i="calendar"></i><span>Lịch học</span></button>
+          <div class="views"><button aria-label="Dạng lưới" class="round" id="grid" aria-pressed="true"><i data-i="grid"></i></button><button aria-label="Dạng danh sách" class="round" id="list" aria-pressed="false"><i data-i="list"></i></button></div>
+        </div>
+      </div>
+      <input type="search" id="query" hidden aria-label="Tìm theo tiêu đề hoặc ngày" placeholder="Tìm theo tiêu đề hoặc ngày học…" autocomplete="off">
+      <button id="filter" class="button secondary" hidden></button>
+      <p id="feed-status" role="status">Đang tải nhật ký…</p>
+      <div id="video-entries"></div>
+    </section>
+    <dialog id="popup" aria-labelledby="pop-title"><div class="split"><h2 id="pop-title"></h2><button class="round" aria-label="Đóng" id="close"><i data-i="close"></i></button></div><div id="pop-body"></div></dialog>
+    
+  </main>
+  <footer>VHD Daily · Bàn học của Đăng</footer>
+</body>
+</html>
