@@ -1,0 +1,8 @@
+_site/
+.env*
+*.mp4
+*.webm
+*.mkv
+frame-*.webp
+feed.json
+node_modules/
