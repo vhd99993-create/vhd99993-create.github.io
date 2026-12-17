@@ -23,6 +23,7 @@
   <script src="./videos.js?v=18" defer></script>
   
 <link rel="stylesheet" href="./focus.css"><link rel="stylesheet" href="./desk.css"><script defer src="./focus.js"></script><script defer src="./desk.js"></script><script defer src="./account.js"></script>
+<link rel="stylesheet" href="./exam.css?v=1"><script defer src="./exam.js?v=1"></script>
 </head>
 <body>
 
@@ -122,6 +123,31 @@
       <ol id="week" aria-label="Bảy ngày gần nhất"></ol>
       <button id="goal"><span>Mục tiêu tuần<i data-i="edit"></i></span><strong id="goal-count"></strong><progress id="goal-bar" max="5" value="0" aria-label="Tiến độ tuần"></progress></button>
     </section>
+    <section id="exam" aria-labelledby="exam-title" data-exam="vact">
+  <h2 id="exam-title"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v3m6 3 2-2m-8 4v4l3 1.5"/></svg></span>Đếm ngược kỳ thi</h2>
+  <div class="exam-switch" role="group" aria-label="Chọn kỳ thi">
+    <button type="button" data-exam-id="vact" aria-pressed="true" aria-controls="exam-clock">V-ACT<small></small></button>
+    <button type="button" data-exam-id="thpt" aria-pressed="false" aria-controls="exam-clock">THPT<small></small></button>
+  </div>
+  <div id="exam-clock">
+    <p class="exam-date"><i data-i="calendar"></i><span></span></p>
+    <div class="exam-digits" role="timer" aria-live="off">
+      <span><b>–</b>Ngày</span><span><b>–</b>Giờ</span><span><b>–</b>Phút</span><span><b>–</b>Giây</span>
+    </div>
+    <button type="button" id="exam-days" aria-haspopup="dialog" title="Xem cách tính ngày ôn">
+      <img src="./fire.svg" width="17" height="19" alt="">
+      <span><strong></strong><small></small></span><i data-i="next"></i>
+    </button>
+  </div>
+  <dialog id="exam-details" aria-labelledby="exam-heading">
+    <div class="split"><h2 id="exam-heading">Ngày ôn còn lại</h2><button type="button" aria-label="Đóng" class="round"><i data-i="close"></i></button></div>
+    <p id="exam-period"></p>
+    <ul id="exam-breaks"></ul>
+    <p id="exam-sum"></p>
+    <p class="help">Tính từ ngày mai đến hết ngày trước kỳ thi theo giờ Việt Nam. Chỉ trừ ngày lễ, Tết. Các ngày nghỉ bù và cuối tuần không trùng lễ vẫn tính là ngày ôn.</p>
+  </dialog>
+</section>
+
     </div>
     <section id="badges" hidden>
       <div class="section-head"><h2>Thành tích</h2><a class="button secondary" href="#nhat-ky">Nhật ký video</a></div>
